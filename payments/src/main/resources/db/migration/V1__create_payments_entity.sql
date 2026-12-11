@@ -7,9 +7,23 @@ CREATE TABLE payment_status (
 );
 
 INSERT INTO payment_status (description)
-VALUES ('CREATED'),
-       ('CONFIRMED'),
-       ('CANCELLED');
+VALUES 
+  ('CREATED'),
+  ('CONFIRMED'),
+  ('FAILED'),
+  ('CANCELLED'),
+  ('REFUNDED');
+
+CREATE TABLE currencies (
+  iso_code CHAR(3) PRIMARY KEY,
+  acronym TEXT NOT NULL,
+  minor_unit SMALLINT NOT NULL
+);
+
+INSERT INTO currencies (iso_code, acronym, minor_unit)
+VALUES ('986', 'BRL', 2);
+
+
 
 CREATE TABLE payments (
   id SERIAL,
