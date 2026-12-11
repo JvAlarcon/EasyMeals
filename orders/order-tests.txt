@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "description":"Coquinha geladinha",
+      "quantity": 2
+    },
+    {
+      "description":"Rella Rella Pizza Mozarrela",
+      "quantity": 1
+    }
+  ]
+}
+
+
+{"items":[{"description":"Coquinha geladinha","quantity":2},{"description":"Rella Rella Pizza Mozarrela","quantity":1}]}
+
+As portas são aleatórias por causa do Eureka Server
+
+curl -v -X POST http://localhost:9311/easymeals-orders/orders/ \
+-H "Content-Type: application/json" \
+-d '{"items":[{"description":"Coquinha geladinha","quantity":2},{"description":"Rella Rella Pizza Mozarrela","quantity":1}]}'
+
+curl -v -X POST http://localhost:9311/easymeals-orders/orders/ \
+-H "Content-Type: application/json" \
+-d '{"items":""}'
+
+curl -v -X POST http://localhost:9311/easymeals-orders/orders/ \
+-H "Content-Type: application/json" \
+-d '{"items":[]}'
+
+curl -v -X POST http://localhost:9311/easymeals-orders/orders/ \
+-H "Content-Type: application/json" \
+-d '{"items":[{"description":"Coquinha geladinha"},{"quantity":1}]}'
+
+curl -v http://localhost:9311/orders/1
+
+curl -v -X PATCH http://localhost:9311/easymeals-orders/orders/1/status \
+-H "Content-Type: application/json" \
+-d '{"status": "DELIVERED"}'
+
+curl -v -X PATCH http://localhost:9311/easymeals-orders/orders/1/status \
+-H "Content-Type: application/json" \
+-d '{"status": "PAID"}'
